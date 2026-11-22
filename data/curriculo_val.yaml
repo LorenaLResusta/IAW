@@ -1,0 +1,85 @@
+# Resultats d'Aprenentatge (RA) i Criteris d'Avaluació (CA)
+# Mòdul 0376 · Implantació d'aplicacions web (6 ECTS · 133 h a la Comunitat Valenciana)
+# CFGS Administració de Sistemes Informàtics en Xarxa, 2n curs
+# Reial Decret 1629/2009, de 30 d'octubre (BOE-A-2009-18355), annex I
+#
+# Traducció del text del BOE de data/curriculo.yaml. Contrasta-la amb el text oficial.
+# Les claus RAx i les lletres dels criteris han de coincidir amb les de la versió en castellà.
+RA1:
+  titulo: "Prepara l'entorn de desenvolupament i els servidors d'aplicacions web instal·lant i integrant les funcionalitats necessàries."
+  ce:
+    a: "S'ha identificat el programari necessari per al seu funcionament."
+    b: "S'han identificat les diferents tecnologies emprades."
+    c: "S'han instal·lat i configurat servidors web i de bases de dades."
+    d: "S'han reconegut les possibilitats de processament en els entorns client i servidor."
+    e: "S'han afegit i configurat els components i mòduls necessaris per al processament de codi en el servidor."
+    f: "S'ha instal·lat i configurat l'accés a bases de dades."
+    g: "S'ha establit i verificat la seguretat en els accessos al servidor."
+    h: "S'han utilitzat plataformes integrades orientades a la prova i al desenvolupament d'aplicacions web."
+    i: "S'han documentat els procediments realitzats."
+RA2:
+  titulo: "Implanta gestors de continguts seleccionant-los i establint la configuració dels seus paràmetres."
+  ce:
+    a: "S'ha valorat l'ús i la utilitat dels gestors de continguts."
+    b: "S'han classificat segons la funcionalitat principal del lloc web que permeten gestionar."
+    c: "S'han instal·lat diferents tipus de gestors de continguts."
+    d: "S'han diferenciat les seues característiques (ús, llicència, entre altres)."
+    e: "S'han personalitzat i configurat els gestors de continguts."
+    f: "S'han activat i configurat els mecanismes de seguretat proporcionats pels mateixos gestors de continguts."
+    g: "S'han realitzat proves de funcionament."
+    h: "S'han publicat els gestors de continguts."
+RA3:
+  titulo: "Administra gestors de continguts adaptant-los als requeriments i garantint la integritat de la informació."
+  ce:
+    a: "S'han adaptat i configurat els mòduls del gestor de continguts."
+    b: "S'han creat i gestionat usuaris amb distints perfils."
+    c: "S'han integrat mòduls atenent requeriments de funcionalitat."
+    d: "S'han realitzat còpies de seguretat dels continguts."
+    e: "S'han importat i exportat continguts en distints formats."
+    f: "S'han gestionat plantilles."
+    g: "S'han integrat funcionalitats de sindicació."
+    h: "S'han realitzat actualitzacions."
+    i: "S'han obtingut informes d'accés."
+RA4:
+  titulo: "Gestiona aplicacions d'ofimàtica web integrant funcionalitats i assegurant l'accés a la informació."
+  ce:
+    a: "S'ha reconegut la utilitat de les aplicacions d'ofimàtica web."
+    b: "S'han classificat segons la seua funcionalitat i les seues prestacions específiques."
+    c: "S'han instal·lat aplicacions d'ofimàtica web."
+    d: "S'han configurat les aplicacions per a integrar-les en una intranet."
+    e: "S'han gestionat els comptes d'usuari."
+    f: "S'han aplicat criteris de seguretat en l'accés dels usuaris."
+    g: "S'han utilitzat les aplicacions de forma cooperativa."
+    h: "S'ha elaborat documentació relativa a l'ús i la gestió de les aplicacions."
+RA5:
+  titulo: "Genera documents web utilitzant llenguatges de guions de servidor."
+  ce:
+    a: "S'han identificat els llenguatges de guions de servidor més rellevants."
+    b: "S'ha reconegut la relació entre els llenguatges de guions de servidor i els llenguatges de marques utilitzats en els clients."
+    c: "S'ha reconegut la sintaxi bàsica d'un llenguatge de guions concret."
+    d: "S'han utilitzat estructures de control del llenguatge."
+    e: "S'han definit i utilitzat funcions."
+    f: "S'han utilitzat formularis per a introduir informació."
+    g: "S'han establit i utilitzat mecanismes per a assegurar la persistència de la informació entre distints documents web relacionats."
+    h: "S'ha identificat i assegurat els usuaris que accedixen al document web."
+    i: "S'ha verificat l'aïllament de l'entorn específic de cada usuari."
+RA6:
+  titulo: "Genera documents web amb accés a bases de dades utilitzant llenguatges de guions de servidor."
+  ce:
+    a: "S'han identificat els sistemes gestors de bases de dades més utilitzats en entorns web."
+    b: "S'ha verificat la integració dels sistemes gestors de bases de dades amb el llenguatge de guions de servidor."
+    c: "S'ha configurat en el llenguatge de guions la connexió per a l'accés al sistema gestor de base de dades."
+    d: "S'han creat bases de dades i taules en el gestor utilitzant el llenguatge de guions."
+    e: "S'ha obtingut i actualitzat la informació emmagatzemada en bases de dades."
+    f: "S'han aplicat criteris de seguretat en l'accés dels usuaris."
+    g: "S'ha verificat el funcionament i el rendiment del sistema."
+RA7:
+  titulo: "Realitza modificacions en gestors de continguts adaptant-ne l'aparença i les funcionalitats."
+  ce:
+    a: "S'ha identificat l'estructura de directoris del gestor de continguts."
+    b: "S'ha reconegut la funcionalitat dels fitxers que utilitza i la seua naturalesa (codi, imatges, configuració, entre altres)."
+    c: "S'han seleccionat les funcionalitats que cal adaptar i incorporar."
+    d: "S'han identificat els recursos afectats per les modificacions."
+    e: "S'ha modificat el codi de l'aplicació per a incorporar noves funcionalitats i adaptar-ne altres d'existents."
+    f: "S'ha verificat el funcionament correcte dels canvis realitzats."
+    g: "S'han documentat els canvis realitzats."

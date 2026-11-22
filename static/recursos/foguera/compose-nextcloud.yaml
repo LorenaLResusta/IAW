@@ -1,0 +1,69 @@
+# FogueraAlacant · Intranet: Nextcloud + MariaDB + Redis + Collabora (UD07)
+# Uso: cp compose-nextcloud.yaml compose.yaml && cp env.ejemplo .env  (edita las contraseñas)
+#      docker compose up -d   ->  https://nuvol.foguera.test y https://office.foguera.test
+#      (los dos detrás del Apache de iaw-lab, que termina el TLS)
+name: foguera-nuvol
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED
+    environment:
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ${NC_DB_PASSWORD:?define NC_DB_PASSWORD en .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  app:
+    image: nextcloud:31-apache
+    restart: unless-stopped
+    depends_on: [db, redis]
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${NC_DB_PASSWORD}
+      REDIS_HOST: redis
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD:?define NC_ADMIN_PASSWORD en .env}
+      NEXTCLOUD_TRUSTED_DOMAINS: nuvol.foguera.test
+      OVERWRITEPROTOCOL: https
+      OVERWRITECLIURL: https://nuvol.foguera.test
+      TRUSTED_PROXIES: 172.16.0.0/12
+      PHP_UPLOAD_LIMIT: 1G
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - nextcloud:/var/www/html
+
+  cron:
+    image: nextcloud:31-apache
+    restart: unless-stopped
+    depends_on: [app]
+    entrypoint: /cron.sh
+    volumes:
+      - nextcloud:/var/www/html
+
+  collabora:
+    image: collabora/code:latest
+    restart: unless-stopped
+    environment:
+      # Nextcloud llama a Collabora por la red interna (http://app) y el navegador por https://nuvol.foguera.test
+      aliasgroup1: http://app:80,https://nuvol.foguera.test:443
+      extra_params: --o:ssl.enable=false --o:ssl.termination=true --o:server_name=office.foguera.test
+      username: admin
+      password: ${COLLABORA_PASSWORD:?define COLLABORA_PASSWORD en .env}
+    cap_add: [MKNOD]
+    ports:
+      - "127.0.0.1:9980:9980"
+
+volumes:
+  db:
+  nextcloud:

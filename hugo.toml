@@ -1,0 +1,85 @@
+# Configuración del sitio Hugo de los apuntes de Implantación de aplicaciones web
+# En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
+baseURL = "https://lorenalresusta.github.io/IAW/"
+theme = "hugo-book"
+
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+    title = "Implantación de aplicaciones web"
+    locale = "es-es"
+    copyright = "Apuntes del módulo 0376 Implantación de aplicaciones web · 2.º ASIR · Curso 2026/27"
+
+  [languages.val]
+    label = "Valencià"
+    weight = 2
+    contentDir = "content.val"
+    title = "Implantació d'aplicacions web"
+    locale = "ca-valencia"
+    copyright = "Apunts del mòdul 0376 Implantació d'aplicacions web · 2n ASIX · Curs 2026/27"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  # light | dark | auto (sigue el tema del sistema operativo)
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+  BookRepo = 'https://github.com/LorenaLResusta/IAW'
+
+[markup]
+  [markup.goldmark.renderer]
+    # Necesario para Mermaid y los bloques HTML de los shortcodes
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
+
+[languages.es.menus]
+  [[languages.es.menus.after]]
+    name = "RD 1629/2009 (BOE)"
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-2009-18355"
+    weight = 10
+  [[languages.es.menus.after]]
+    name = "Manual de PHP"
+    url = "https://www.php.net/manual/es/"
+    weight = 20
+  [[languages.es.menus.after]]
+    name = "Documentación de WordPress"
+    url = "https://developer.wordpress.org/"
+    weight = 30
+  [[languages.es.menus.after]]
+    name = "Documentación de Nextcloud"
+    url = "https://docs.nextcloud.com/"
+    weight = 40
+
+[languages.val.menus]
+  [[languages.val.menus.after]]
+    name = "RD 1629/2009 (BOE)"
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-2009-18355"
+    weight = 10
+  [[languages.val.menus.after]]
+    name = "Manual de PHP"
+    url = "https://www.php.net/manual/es/"
+    weight = 20
+  [[languages.val.menus.after]]
+    name = "Documentació de WordPress"
+    url = "https://developer.wordpress.org/"
+    weight = 30
+  [[languages.val.menus.after]]
+    name = "Documentació de Nextcloud"
+    url = "https://docs.nextcloud.com/"
+    weight = 40

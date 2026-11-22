@@ -1,0 +1,61 @@
+# FogueraAlacant · WordPress + MariaDB (UD04 - UD06)
+# Uso: cp compose-wordpress.yaml compose.yaml && cp env.ejemplo .env  (edita las contraseñas)
+#      docker compose up -d   ->  http://localhost:8080
+name: foguera-web
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD:?define WP_DB_PASSWORD en .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+
+  wordpress:
+    image: wordpress:6-php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: fg_
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_ENVIRONMENT_TYPE', 'development');
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/themes/foguera-child:/var/www/html/wp-content/themes/foguera-child
+      - ./wp-content/plugins/foguera-actes:/var/www/html/wp-content/plugins/foguera-actes
+
+  wpcli:
+    image: wordpress:cli-php8.4
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on: [wordpress]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD}
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/themes/foguera-child:/var/www/html/wp-content/themes/foguera-child
+      - ./wp-content/plugins/foguera-actes:/var/www/html/wp-content/plugins/foguera-actes
+
+volumes:
+  db:
+  wp:
