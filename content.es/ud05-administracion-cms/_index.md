@@ -12,6 +12,7 @@ La web de FogueraAlacant ya está publicada. Ahora empieza el trabajo que no se 
 | Página | Contenido |
 |---|---|
 | [Teoría](/ud05-administracion-cms/ud05-teoria/) | Usuarios, roles y capacidades, control de accesos, plugins, temas y plantillas, copias, importación y exportación, sindicación, actualizaciones e informes de acceso (5 h) |
+| [Ejemplos](/ud05-administracion-cms/ud05-ejemplos/) | Trece tareas: capacidades, revisión de cuentas, API REST, elegir plugins, systemd, recuperar una página, CSV, RSS, actualizar y registros |
 | [Prácticas](/ud05-administracion-cms/ud05-practicas/) | Roles de la junta, plugins para los requisitos, plantillas, copias y restauración, importación y RSS, actualizaciones y estadísticas, y la tarea del proyecto (11 h) |
 
 **Duración:** 16 horas (5 h de teoría y 11 h de prácticas).

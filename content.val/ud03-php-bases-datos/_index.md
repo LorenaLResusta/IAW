@@ -12,6 +12,7 @@ Les inscripcions en un fitxer JSON servixen per a començar, però la secretaria
 | Pàgina | Contingut |
 |---|---|
 | [Teoria](/ud03-php-bases-datos/ud03-teoria/) | SGBD en la web, extensions de PHP, PDO i connexió, DDL des de PHP, consultes i modificacions, transaccions, verificació, errors, seguretat i rendiment (8 h) |
+| [Exemples](/ud03-php-bases-datos/ud03-ejemplos/) | Catorze casos amb PDO: modes de lectura, JOIN i agregats, paginació, ordenació segura, transaccions, IN, LIKE, CSV, EXPLAIN i N+1 |
 | [Pràctiques](/ud03-php-bases-datos/ud03-practicas/) | Llistat de socis, instal·lador, CRUD, injecció SQL, pagaments amb transaccions, usuaris en la base de dades, proves de càrrega i la tasca del projecte (16 h) |
 
 **Durada:** 24 hores (8 h de teoria i 16 h de pràctiques).

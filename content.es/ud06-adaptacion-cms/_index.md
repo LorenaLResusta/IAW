@@ -12,6 +12,7 @@ La web de FogueraAlacant funciona, pero la comisión quiere dos cosas que ningú
 | Página | Contenido |
 |---|---|
 | [Teoría](/ud06-adaptacion-cms/ud06-teoria/) | Dónde se adapta un CMS, estructura de directorios, tipos de ficheros, cómo se genera una página, hooks, tema hijo, plugin propio, recursos afectados, verificación y documentación (5 h) |
+| [Ejemplos](/ud06-adaptacion-cms/ud06-ejemplos/) | Doce adaptaciones: filtros, acciones, Open Graph, shortcodes, taxonomía, columnas del panel, API REST, patrones, theme.json, traducción y Git |
 | [Prácticas](/ud06-adaptacion-cms/ud06-practicas/) | Recorrido por los ficheros, tema hijo, hooks, plugin `foguera-actes`, una página de ajustes y la tarea del proyecto (10 h) |
 
 **Duración:** 15 horas (5 h de teoría y 10 h de prácticas).

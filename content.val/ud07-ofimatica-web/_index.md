@@ -12,6 +12,7 @@ La junta de FogueraAlacant es passa les actes per correu, el pressupost està en
 | Pàgina | Contingut |
 |---|---|
 | [Teoria](/ud07-ofimatica-web/ud07-teoria/) | Utilitat i tipus d'ofimàtica web, sobirania de les dades, arquitectura de Nextcloud i Collabora, instal·lació, integració en la intranet, comptes, seguretat, treball cooperatiu i documentació (4 h) |
+| [Exemples](/ud07-ofimatica-web/ud07-ejemplos/) | Dotze tasques: SaaS o propi, occ, altes des de CSV, WebDAV, enllaços per API, CalDAV, config.php, quotes, còpies, actualització i auditoria |
 | [Pràctiques](/ud07-ofimatica-web/ud07-practicas/) | Nextcloud darrere de l'intermediari, usuaris i grups, Collabora i edició conjunta, seguretat, integració amb altres clients i la pràctica final (8 h) |
 
 **Durada:** 12 hores (4 h de teoria i 8 h de pràctiques).

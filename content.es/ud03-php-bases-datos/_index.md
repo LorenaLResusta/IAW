@@ -12,6 +12,7 @@ Las inscripciones en un fichero JSON valen para empezar, pero la secretaría de 
 | Página | Contenido |
 |---|---|
 | [Teoría](/ud03-php-bases-datos/ud03-teoria/) | SGBD en la web, extensiones de PHP, PDO y conexión, DDL desde PHP, consultas y modificaciones, transacciones, verificación, errores, seguridad y rendimiento (8 h) |
+| [Ejemplos](/ud03-php-bases-datos/ud03-ejemplos/) | Catorce casos con PDO: modos de lectura, JOIN y agregados, paginación, ordenación segura, transacciones, IN, LIKE, CSV, EXPLAIN y N+1 |
 | [Prácticas](/ud03-php-bases-datos/ud03-practicas/) | Listado de socios, instalador, CRUD, inyección SQL, pagos con transacciones, usuarios en la base de datos, pruebas de carga y la tarea del proyecto (16 h) |
 
 **Duración:** 24 horas (8 h de teoría y 16 h de prácticas).

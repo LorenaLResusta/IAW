@@ -9,7 +9,7 @@ content.es/                               castellano
 content.val/                              valenciano (mismos ficheros y nombres)
 ├── _index.md                             portada: unidades, RA y horas
 ├── guia/                                 RA/CE, temporalización, entorno, proyecto, prácticas y evaluación
-├── ud01-servidores-web/                  _index · ud01-teoria · ud01-practicas   (RA1, 20 h)
+├── ud01-servidores-web/                  _index · ud01-teoria · ud01-ejemplos · ud01-practicas   (RA1, 20 h)
 ├── ud02-php/                             PHP: sintaxis, formularios, sesiones   (RA5, 30 h)
 ├── ud03-php-bases-datos/                 PDO, CRUD, seguridad y rendimiento     (RA6, 24 h)
 ├── ud04-implantacion-cms/                tipos, licencias, WordPress, Joomla    (RA2, 16 h)

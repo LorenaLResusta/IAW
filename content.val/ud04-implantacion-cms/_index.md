@@ -12,6 +12,7 @@ La junta de FogueraAlacant vol publicar notícies, el calendari d'actes i les fo
 | Pàgina | Contingut |
 |---|---|
 | [Teoria](/ud04-implantacion-cms/ud04-teoria/) | Què és un CMS, tipus, llicències, requisits, instal·lació, configuració, seguretat integrada, proves i publicació (5 h) |
+| [Exemples](/ud04-implantacion-cms/ud04-ejemplos/) | Dotze casos: triar CMS, requisits, instal·lació desatesa, wp-config, .htaccess, uploads, intermediari, sumes de verificació, canvi de domini i memòria cau |
 | [Pràctiques](/ud04-implantacion-cms/ud04-practicas/) | WordPress en LAMP, WordPress amb Docker i WP-CLI, Joomla, seguretat i proves, un altre tipus de gestor, pas a producció i la tasca del projecte (11 h) |
 
 **Durada:** 16 hores (5 h de teoria i 11 h de pràctiques).

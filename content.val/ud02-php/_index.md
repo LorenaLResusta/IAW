@@ -12,6 +12,7 @@ La comissió de FogueraAlacant vol que la gent s'inscriga des de la web i que la
 | Pàgina | Contingut |
 |---|---|
 | [Teoria](/ud02-php/ud02-teoria/) | Llenguatges de servidor, PHP i HTML, sintaxi, control de flux, funcions, errors, formularis, galetes i sessions, autenticació, aïllament i configuració de l'intèrpret (10 h) |
+| [Exemples](/ud02-php/ud02-ejemplos/) | Setze fragments amb la seua eixida: tipus, cadenes, arrays, dates, funcions, formularis, XSS, sessions, pujades, JSON i excepcions |
 | [Pràctiques](/ud02-php/ud02-practicas/) | Primers scripts, quotes amb funcions, formulari d'inscripció, galetes i sessions, inici de sessió amb rols, pujada de fitxers, proves d'aïllament i la tasca del projecte (20 h) |
 
 **Durada:** 30 hores (10 h de teoria i 20 h de pràctiques).

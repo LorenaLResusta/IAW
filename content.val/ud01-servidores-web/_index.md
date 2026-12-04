@@ -12,6 +12,7 @@ Abans d'instal·lar WordPress o programar l'aplicació de socis de FogueraAlacan
 | Pàgina | Contingut |
 |---|---|
 | [Teoria](/ud01-servidores-web/ud01-teoria/) | Aplicacions web i arquitectura, HTTP, client enfront de servidor, piles, Apache, PHP-FPM, MariaDB, seguretat, plataformes integrades i documentació (7 h) |
+| [Exemples](/ud01-servidores-web/ud01-ejemplos/) | Tretze casos: redireccions, codis d'estat, hosts virtuals, zona privada, càlcul de PHP-FPM, registres, capçaleres i memòria cau |
 | [Pràctiques](/ud01-servidores-web/ud01-practicas/) | Hosts virtuals, PHP-FPM, MariaDB, HTTPS i enduriment, Nginx, pila en contenidors i la tasca del projecte (13 h) |
 
 **Durada:** 20 hores (7 h de teoria i 13 h de pràctiques).
