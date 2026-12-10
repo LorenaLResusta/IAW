@@ -31,7 +31,6 @@ defaultContentLanguage = "es"
   BookComments = false
   BookPortableLinks = 'warning'
   BookDateFormat = '02/01/2006'
-  BookRepo = 'https://github.com/LorenaLResusta/IAW'
 
 [markup]
   [markup.goldmark.renderer]
