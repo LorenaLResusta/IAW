@@ -1,0 +1,116 @@
+{
+ "paginas": {
+  "ud01-servidores-web/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "«Este ordenador es un servidor: NO LO APAGUES»",
+    "texto": "El primer servidor web de la historia fue el NeXT de Tim Berners-Lee en el CERN (1990). Llevaba una pegatina escrita a mano que pedía no apagarlo, porque si lo hacían, la web entera desaparecía.",
+    "fuente": "Wikipedia · CERN httpd",
+    "url": "https://es.wikipedia.org/wiki/CERN_httpd"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "HTTPS gratis para todo el mundo",
+    "texto": "Let's Encrypt empezó a emitir certificados gratuitos y automáticos en 2015. Hoy firma cientos de millones de sitios y ayudó a que la mayoría de páginas que se cargan en Firefox vayan cifradas, frente a menos de la mitad al empezar.",
+    "fuente": "Let's Encrypt · Estadísticas",
+    "url": "https://letsencrypt.org/stats/"
+   }
+  ],
+  "ud02-php/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "PHP empezó para contar visitas a un currículum",
+    "texto": "Rasmus Lerdorf escribió en 1994 unos scripts en C para saber quién visitaba su currículum en línea. Los llamó «Personal Home Page Tools», y de ahí salió PHP.",
+    "fuente": "Wikipedia · PHP",
+    "url": "https://es.wikipedia.org/wiki/PHP"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Facebook y su propio PHP",
+    "texto": "Facebook se programó en PHP. Para que aguantara su tamaño, la empresa creó HHVM, una máquina virtual que compila PHP al vuelo, y después el lenguaje Hack, derivado de PHP con tipos.",
+    "fuente": "Wikipedia · HHVM",
+    "url": "https://en.wikipedia.org/wiki/HHVM"
+   }
+  ],
+  "ud03-php-bases-datos/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El pequeño Bobby Tables",
+    "texto": "La tira 327 de xkcd muestra a una madre que llamó a su hijo Robert'); DROP TABLE Students;-- y borró la base de datos del colegio. Es la forma más famosa de explicar la inyección SQL y por qué hay que usar consultas preparadas.",
+    "fuente": "xkcd 327 · Exploits of a Mom",
+    "url": "https://xkcd.com/327/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "TalkTalk y la multa récord",
+    "texto": "En 2015 atacantes usaron una inyección SQL contra una web antigua de la operadora británica TalkTalk y obtuvieron datos de unos 157 000 clientes. La autoridad de protección de datos le impuso una multa récord de 400 000 libras.",
+    "fuente": "Wikipedia · 2015 TalkTalk data breach",
+    "url": "https://en.wikipedia.org/wiki/2015_TalkTalk_data_breach"
+   }
+  ],
+  "ud04-implantacion-cms/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Más de cuatro de cada diez webs",
+    "texto": "Según W3Techs, WordPress mueve más del 40 % de todos los sitios web del mundo y más de la mitad de los que usan un gestor de contenidos conocido.",
+    "fuente": "W3Techs · WordPress",
+    "url": "https://w3techs.com/technologies/details/cm-wordpress"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La Casa Blanca, con gestor de contenidos libre",
+    "texto": "En 2009 whitehouse.gov pasó a funcionar con Drupal, un CMS de código abierto, y en 2021 cambió a WordPress. Un gestor libre puede soportar uno de los sitios más visitados y atacados del mundo.",
+    "fuente": "Wikipedia · Drupal",
+    "url": "https://en.wikipedia.org/wiki/Drupal"
+   }
+  ],
+  "ud05-administracion-cms/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "WordPress se actualiza solo",
+    "texto": "Desde la versión 3.7 (2013) WordPress instala automáticamente las versiones menores y de seguridad. Se puede ajustar en wp-config.php, pero desactivarlo sin un plan de parches es mala idea.",
+    "fuente": "WordPress.org · Configuring automatic background updates",
+    "url": "https://wordpress.org/documentation/article/configuring-automatic-background-updates/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un plugin sin actualizar y los Papeles de Panamá",
+    "texto": "Tras la filtración de los Papeles de Panamá (2016), la empresa de seguridad Wordfence señaló como posible vía de entrada la web de Mossack Fonseca: un WordPress con el plugin Revolution Slider en una versión vulnerable y sin actualizar.",
+    "fuente": "Wordfence · Mossack Fonseca breach",
+    "url": "https://www.wordfence.com/blog/2016/04/mossack-fonseca-breach-vulnerable-slider-revolution/"
+   }
+  ],
+  "ud06-adaptacion-cms/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "WordPress es un fork",
+    "texto": "Matt Mullenweg y Mike Little crearon WordPress en 2003 a partir de b2/cafelog, un programa de blogs que se había quedado sin mantenimiento. Gracias a la licencia GPL pudieron continuarlo.",
+    "fuente": "Wikipedia · WordPress",
+    "url": "https://es.wikipedia.org/wiki/WordPress"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Gutenberg cambió la forma de editar",
+    "texto": "En diciembre de 2018 WordPress 5.0 sustituyó el editor clásico por Gutenberg, el editor de bloques que lleva el nombre del inventor de la imprenta. Temas y plugins tuvieron que adaptarse: es el mismo tipo de cambio que te tocará gestionar como administrador.",
+    "fuente": "WordPress.org · Gutenberg",
+    "url": "https://wordpress.org/gutenberg/"
+   }
+  ],
+  "ud07-ofimatica-web/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Nextcloud nació de una separación",
+    "texto": "Frank Karlitschek, creador de ownCloud, dejó el proyecto en 2016 y fundó Nextcloud con buena parte del equipo. Hoy es la nube privada libre más usada en administraciones y universidades.",
+    "fuente": "Wikipedia · Nextcloud",
+    "url": "https://es.wikipedia.org/wiki/Nextcloud"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un gobierno regional deja Microsoft",
+    "texto": "El estado alemán de Schleswig-Holstein anunció en 2024 que pasaría unos 30 000 puestos de trabajo de la administración a software libre, con LibreOffice y Nextcloud, para ganar soberanía digital.",
+    "fuente": "The Register · Schleswig-Holstein ditches Windows",
+    "url": "https://www.theregister.com/2024/04/04/germanys_northernmost_state_ditches_windows/"
+   }
+  ]
+ }
+}
