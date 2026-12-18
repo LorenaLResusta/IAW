@@ -12,6 +12,9 @@ PHP se ejecuta en el servidor cada vez que llega una petición: lee lo que enví
 
 {{< ra "RA5:a,b,c,d,e,f,g,h,i" >}}
 
+> [!NOTE]
+> **¿Nunca has programado en PHP?** Antes de seguir, repasa [Lenguajes de partida](/guia/repaso-lenguajes/): variables, condiciones, bucles y funciones comparados con Bash, más lo mínimo de HTML y SQL.
+
 ### Objetivos de aprendizaje
 
 - Situar PHP entre los lenguajes de servidor y entender su relación con HTML.
