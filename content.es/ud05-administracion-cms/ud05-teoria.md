@@ -91,6 +91,9 @@ wp plugin list
 > [!WARNING]
 > Un plugin **desactivado** sigue en el servidor y sus ficheros se pueden pedir por URL. Si no se usa, se **borra**.
 
+> [!TIP]
+> **¿Falla algo y no sabes qué plugin es?** Desactiva la mitad. Si se arregla, está en esa mitad. Repite y en pocos pasos lo tienes. Hazlo en la instancia de pruebas.
+
 ---
 
 ## 3. Temas y plantillas (CE RA3.f)
@@ -282,6 +285,9 @@ Una línea del registro en formato *combined*:
   answer: 1
   explain: "Los ficheros de un plugin desactivado siguen en el servidor y algunos se pueden ejecutar directamente por URL."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-administracion-cms/ud05-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

@@ -230,6 +230,9 @@ Detalles que hay que cuidar al publicar:
 - Activar la **visibilidad para los buscadores** solo cuando el sitio esté listo.
 - Mantener un entorno de **pruebas** separado del de **producción** y pasar los cambios de uno a otro de forma controlada.
 
+> [!WARNING]
+> **Error típico:** publicar y seguir entrando por la dirección de pruebas. Abre la web desde el móvil, sin wifi: es la forma más rápida de ver lo que verán las demás personas.
+
 ---
 
 ## 10. Problemas habituales
@@ -275,6 +278,9 @@ Detalles que hay que cuidar al publicar:
   answer: 1
   explain: "El núcleo se actualiza solo en las correcciones de seguridad; los plugins y temas abandonados y las credenciales débiles son la puerta de entrada habitual."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-implantacion-cms/ud04-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

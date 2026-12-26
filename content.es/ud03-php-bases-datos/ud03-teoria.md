@@ -159,6 +159,9 @@ foreach ($st as $fila) {
 
 Para listados largos se **pagina** con `LIMIT` y `OFFSET`, que también se pasan como parámetros (enteros).
 
+> [!TIP]
+> **Prueba primero la consulta en el cliente `mariadb`.** Si allí falla, el problema es el SQL. Si allí funciona, busca en el PHP.
+
 ---
 
 ## 6. Modificar información y transacciones (CE RA6.e)
@@ -366,6 +369,9 @@ Lo importante no es el número absoluto, sino **comparar** antes y después de u
   answer: 1
   explain: "Es el comportamiento deseado. Las operaciones de estructura se hacen con otro usuario, solo al instalar o actualizar."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-php-bases-datos/ud03-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

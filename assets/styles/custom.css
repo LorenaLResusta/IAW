@@ -16,6 +16,7 @@
 .markdown table { display: table; width: 100%; font-size: var(--font-size-smaller); }
 .markdown table th { background: var(--gray-200); }
 .markdown table tr:nth-child(2n) td { background: var(--gray-100); }
+@media (max-width: 40rem) { .markdown table { display: block; overflow-x: auto; } }
 
 /* ---------- Bloque RA / CE ---------- */
 .sad-ra {
@@ -242,6 +243,7 @@
   background: transparent; color: var(--color-link);
 }
 .sad-chip.on { background: var(--color-link); color: #fff; }
+.sad-w button.sad-chip:not(.on) { background: var(--body-background); color: var(--color-link); }
 .sad-w-note { font-size: var(--font-size-smaller); opacity: .85; margin: .4rem 0 0; }
 .sad-w svg text { fill: currentColor; font-family: inherit; }
 .sad-w-log { max-height: 11rem; overflow-y: auto; font-family: ui-monospace, monospace; font-size: .78rem; }

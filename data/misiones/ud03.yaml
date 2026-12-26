@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué partes tiene el DSN de PDO?"
+  o: ["Gestor, servidor, base de datos y juego de caracteres", "Usuario y contraseña", "Tabla y columnas", "Versión de PHP y de Apache"]
+  e: "Por ejemplo, `mysql:host=localhost;dbname=foguera;charset=utf8mb4`."
+  ref: "3-la-conexión-ce-ra6c"
+- q: "Una consulta puede devolver una fila o ninguna. ¿Qué método usas y qué compruebas?"
+  o: ["`fetch()` y si devuelve `false`", "`fetchAll()` y si devuelve un número", "`rowCount()` antes de ejecutar", "`exec()` y si está vacío"]
+  e: "`fetch()` devuelve la fila o `false` cuando no hay más."
+  ref: "5-obtener-información-ce-ra6e"
+- q: "Necesitas la clave que acaba de crear un `INSERT`. ¿Cómo la obtienes?"
+  o: ["Con `lastInsertId()`", "Con `SELECT MAX(id)`", "Contando las filas", "Volviendo a insertar"]
+  e: "`MAX(id)` puede darte la fila de otra persona que insertó a la vez."
+  ref: "6-modificar-información-y-transacciones-ce-ra6e"
+- q: "¿Qué modo de errores de PDO conviene?"
+  o: ["`ERRMODE_EXCEPTION`", "`ERRMODE_SILENT`", "`ERRMODE_WARNING`", "Ninguno, no hay errores"]
+  e: "Así un fallo no pasa desapercibido y se puede tratar con `try`/`catch`. Es el modo por defecto desde PHP 8."
+  ref: "8-gestión-de-errores"
+- q: "La base de datos falla en producción. ¿Qué ve el usuario?"
+  o: ["Un mensaje genérico, y el detalle va al registro", "El mensaje completo de la excepción", "La consulta SQL", "Una página en blanco"]
+  e: "El detalle ayuda a quien ataca: revela tablas, rutas y versiones."
+  ref: "8-gestión-de-errores"
+- q: "Una lista de 5.000 socios tarda en cargar y nadie pasa de la primera pantalla. ¿Qué haces?"
+  o: ["Paginar con `LIMIT`", "Subir el tiempo máximo de PHP", "Quitar los índices", "Cargar todo en una sesión"]
+  e: "Se piden solo las filas que se van a mostrar."
+  ref: "10-funcionamiento-y-rendimiento-ce-ra6g"
+- q: "En una base antigua aparecen «Ã±» en los nombres. ¿Qué revisas primero?"
+  o: ["El juego de caracteres de la conexión y de las tablas", "La versión de Apache", "Los permisos de los ficheros", "El tamaño de la columna"]
+  e: "La conexión y las tablas deben usar `utf8mb4`."
+  ref: "11-problemas-habituales"
+parejas:
+- ["`prepare()`", "Envía la consulta con huecos"]
+- ["`execute()`", "Rellena los huecos y la ejecuta"]
+- ["`beginTransaction()`", "Empieza una transacción"]
+- ["`rollBack()`", "Deshace la transacción"]
+- ["`fetchAll()`", "Todas las filas en un array"]
+- ["`PDOException`", "Error de la base de datos"]
+caza:
+  titulo: "Esta búsqueda de socios tiene tres fallos"
+  lineas:
+  - ["<?php"]
+  - ["$pdo = new PDO($dsn, 'root', '');", "Una web no se conecta como root, y menos sin contraseña. Necesita un usuario con los permisos justos."]
+  - ["$cerca = $_GET['cerca'] ?? '';"]
+  - ["$sql = \"SELECT id, nom FROM soci WHERE nom LIKE '%$cerca%'\";", "Inyección SQL. Se escribe LIKE :cerca y se pasa el valor en execute."]
+  - ["$st = $pdo->prepare($sql);"]
+  - ["$st->execute();"]
+  - ["foreach ($st as $fila) {"]
+  - ["    echo '<li>' . $fila['nom'] . '</li>';", "Falta escapar la salida con htmlspecialchars."]
+  - ["}"]

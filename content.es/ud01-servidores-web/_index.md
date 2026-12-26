@@ -14,6 +14,7 @@ Antes de instalar WordPress o programar la aplicación de socios de FogueraAlaca
 | [Teoría](/ud01-servidores-web/ud01-teoria/) | Aplicaciones web y arquitectura, HTTP, cliente frente a servidor, pilas, Apache, PHP-FPM, MariaDB, seguridad, plataformas integradas y documentación (7 h) |
 | [Ejemplos](/ud01-servidores-web/ud01-ejemplos/) | Trece casos: redirecciones, códigos de estado, hosts virtuales, zona privada, cálculo de PHP-FPM, registros, cabeceras y caché |
 | [Prácticas](/ud01-servidores-web/ud01-practicas/) | Hosts virtuales, PHP-FPM, MariaDB, HTTPS y endurecimiento, Nginx, pila en contenedores y la tarea del proyecto (13 h) |
+| [Juego](/ud01-servidores-web/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 20 horas (7 h de teoría y 13 h de prácticas).
 
