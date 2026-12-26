@@ -1,0 +1,51 @@
+quiz:
+- q: "¿En qué carpeta están los temas y los plugins de WordPress?"
+  o: ["`wp-content`", "`wp-admin`", "`wp-includes`", "`wp-uploads`"]
+  e: "Las otras dos son el núcleo y se sobrescriben al actualizar."
+  ref: "2-estructura-de-directorios-de-wordpress-ce-ra7a"
+- q: "¿Qué ocurre si cambias un fichero de `wp-includes`?"
+  o: ["El cambio se pierde en la próxima actualización", "WordPress lo guarda para siempre", "Se copia al tema", "Se convierte en un plugin"]
+  e: "El núcleo no se toca. Para eso existen los hooks, los plugins y los temas hijo."
+  ref: "1-dónde-se-adapta-un-cms-ce-ra7c"
+- q: "¿Qué línea hace que un tema sea hijo de otro?"
+  o: ["`Template:` en la cabecera de `style.css`", "`Parent:` en `functions.php`", "El nombre de la carpeta", "Un ajuste del panel"]
+  e: "Lleva el nombre de la carpeta del tema padre."
+  ref: "6-tema-hijo-ce-ra7e"
+- q: "Tienes un filtro y tu función no devuelve nada. ¿Qué pasa con el contenido?"
+  o: ["Desaparece", "Queda como estaba", "Se duplica", "Sale en otro idioma"]
+  e: "Un filtro siempre tiene que terminar con `return`."
+  ref: "5-hooks-acciones-y-filtros"
+- q: "¿Dónde pondrías una función que solo cambia el aspecto?"
+  o: ["En el `functions.php` del tema hijo", "En un plugin", "En el núcleo", "En la base de datos"]
+  e: "Si es algo que debe seguir al cambiar de tema, entonces va en un plugin."
+  ref: "6-tema-hijo-ce-ra7e"
+- q: "Has cambiado el CSS y sigues viendo el diseño antiguo. ¿Qué sospechas primero?"
+  o: ["De la caché del navegador o de un plugin de caché", "De la base de datos", "De los permisos de PHP", "Del dominio"]
+  e: "Recarga sin caché y cambia la versión con la que se encola el fichero."
+  ref: "11-problemas-habituales"
+- q: "¿Cómo se añade un fichero CSS en WordPress?"
+  o: ["Con `wp_enqueue_style` en el hook `wp_enqueue_scripts`", "Escribiendo `<link>` en cada entrada", "Copiándolo en `wp-admin`", "Con un `INSERT` en la base de datos"]
+  e: "Así WordPress controla el orden, las versiones y los duplicados."
+  ref: "6-tema-hijo-ce-ra7e"
+parejas:
+- ["Acción", "Hace algo en un momento concreto"]
+- ["Filtro", "Recibe un valor y lo devuelve cambiado"]
+- ["Shortcode", "Etiqueta que se sustituye por contenido"]
+- ["`esc_html`", "Escapa un texto antes de mostrarlo"]
+- ["`sanitize_text_field`", "Limpia un dato recibido"]
+- ["`single.php`", "Plantilla de una entrada"]
+caza:
+  titulo: "Este plugin de agenda tiene tres errores"
+  lineas:
+  - ["<?php"]
+  - ["/* Plugin Name: Agenda de la foguera */"]
+  - ["if ( ! defined( 'ABSPATH' ) ) { exit; }"]
+  - ["add_filter( 'the_content', 'foguera_aviso' );"]
+  - ["function foguera_aviso( $contenido ) {"]
+  - ["    echo $contenido . '<p>Consulta la agenda</p>';", "Un filtro no imprime, devuelve: return $contenido . '…'."]
+  - ["}"]
+  - ["function foguera_guarda() {"]
+  - ["    check_admin_referer( 'foguera_acto' );"]
+  - ["    if ( ! current_user_can( 'read' ) ) { wp_die(); }", "read lo tiene cualquier usuario registrado. Hace falta una capacidad como edit_posts."]
+  - ["    update_option( 'foguera_titulo', $_POST['titulo'] );", "Falta limpiar el dato con sanitize_text_field."]
+  - ["}"]

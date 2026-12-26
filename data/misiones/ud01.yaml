@@ -1,0 +1,50 @@
+quiz:
+- q: "¿Qué código HTTP devuelve un servidor cuando la página pedida no existe?"
+  o: ["404", "403", "301", "500"]
+  e: "403 es prohibido, 301 es una redirección y 500 es un error del servidor."
+  ref: "2-http-en-diez-minutos"
+- q: "Abres el código fuente de una página en el navegador. ¿Por qué no ves el PHP?"
+  o: ["Se ejecuta en el servidor y solo llega el resultado", "El navegador lo oculta por seguridad", "Está cifrado con HTTPS", "Hay que instalar una extensión"]
+  e: "Al navegador solo le llega HTML, CSS y JavaScript."
+  ref: "3-procesamiento-en-el-cliente-y-en-el-servidor-ce-ra1d"
+- q: "Activas un sitio nuevo con `a2ensite`. ¿Qué haces justo después, sin cortar las visitas?"
+  o: ["`apache2ctl configtest` y `systemctl reload apache2`", "Reiniciar el equipo", "`a2dissite` y volver a activarlo", "`apt upgrade`"]
+  e: "Primero compruebas la sintaxis y después recargas la configuración."
+  ref: "5-apache-en-debian-ce-ra1c"
+- q: "Dos webs distintas comparten una misma IP. ¿Qué función de Apache lo permite?"
+  o: ["Los hosts virtuales", "Los módulos", "Los enlaces simbólicos", "La caché"]
+  e: "Apache mira el nombre pedido y elige el `VirtualHost` que coincide."
+  ref: "5-apache-en-debian-ce-ra1c"
+- q: "¿Qué permisos son razonables para los ficheros de una web?"
+  o: ["644 para ficheros y 755 para carpetas", "777 para todo", "000 para ficheros", "444 para carpetas"]
+  e: "Solo escribe quien administra. El servidor web únicamente necesita leer."
+  ref: "8-seguridad-en-los-accesos-al-servidor-ce-ra1g"
+- q: "¿Qué demuestra un certificado de HTTPS?"
+  o: ["Que hablas con el dominio que dice ser, y la conexión va cifrada", "Que la empresa es de confianza", "Que la web no tiene virus", "Que el servidor está en España"]
+  e: "También hay webs fraudulentas con certificado válido: solo acredita el dominio."
+  ref: "8-seguridad-en-los-accesos-al-servidor-ce-ra1g"
+- q: "Una página da un error 500. ¿Dónde miras primero?"
+  o: ["En el registro de errores de Apache o de PHP-FPM", "En el historial del navegador", "En la configuración del router", "En la papelera"]
+  e: "El registro dice el fichero y la línea que han fallado."
+  ref: "11-problemas-habituales"
+parejas:
+- ["Puerto 80", "HTTP sin cifrar"]
+- ["Puerto 443", "HTTPS"]
+- ["Puerto 3306", "MariaDB"]
+- ["`sites-available`", "Sitios definidos, activos o no"]
+- ["`sites-enabled`", "Sitios que Apache sirve"]
+- ["`www-data`", "Usuario con el que corre Apache en Debian"]
+caza:
+  titulo: "Este VirtualHost tiene tres errores"
+  lineas:
+  - ["<VirtualHost *:80>"]
+  - ["    ServerName socis.foguera.test"]
+  - ["    DocumentRoot /etc/apache2/socis", "Esa carpeta es la de configuración. La web va en /var/www/socis/public."]
+  - ["    <Directory /var/www/socis/public>"]
+  - ["        Options Indexes", "Muestra la lista de ficheros a cualquiera. Se pone Options -Indexes."]
+  - ["        AllowOverride None"]
+  - ["        Require all denied", "Con esta línea nadie puede entrar: devuelve un 403. Es Require all granted."]
+  - ["    </Directory>"]
+  - ["    ErrorLog ${APACHE_LOG_DIR}/socis_error.log"]
+  - ["    CustomLog ${APACHE_LOG_DIR}/socis_access.log combined"]
+  - ["</VirtualHost>"]

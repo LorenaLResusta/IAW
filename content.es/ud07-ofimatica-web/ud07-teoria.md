@@ -176,6 +176,9 @@ Los **espacios compartidos por equipos** se crean con la aplicación **Team fold
 | Deck | Tablero de tareas de la plantà |
 | Calendario compartido | Calendario de la junta, visible en los móviles |
 
+> [!TIP]
+> **Haz la prueba con dos navegadores.** Abre el mismo documento con dos cuentas distintas y escribe en los dos. Entenderás la edición a la vez mejor que con cualquier explicación.
+
 ---
 
 ## 9. Documentación de uso y gestión (CE RA4.h)
@@ -236,6 +239,9 @@ Se escriben **dos documentos** distintos, porque el público es distinto:
   answer: 2
   explain: "Los ficheros están en la carpeta de datos, pero quién los comparte y sus versiones están en la base de datos, y `config.php` tiene los secretos de la instancia."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-ofimatica-web/ud07-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

@@ -321,6 +321,9 @@ Un servidor que solo sabe configurar quien lo montó es un riesgo. Cada instalac
 | `Access denied for user` | Usuario, contraseña o host (`localhost` frente a `127.0.0.1`) de MariaDB | Comprobar con el cliente `mariadb -u usuario -p` |
 | Cambio en `php.ini` que no surte efecto | Has editado el `php.ini` de la CLI o no has reiniciado PHP-FPM | `php --ini` frente a `phpinfo()`; `systemctl restart php8.4-fpm` |
 
+> [!TIP]
+> **Sigue la petición de fuera hacia dentro.** ¿Llega al servidor? Míralo en el registro de acceso. ¿Llega a PHP? Míralo en el de PHP-FPM. ¿Llega a la base de datos? Prueba la consulta a mano. El fallo está en el primer paso que no responde.
+
 ## 12. Resumen
 
 - Una aplicación web tiene tres capas: presentación (navegador), aplicación (servidor web + intérprete) y datos (SGBD).
@@ -354,6 +357,9 @@ Un servidor que solo sabe configurar quien lo montó es un riesgo. Cada instalac
   answer: 1
   explain: "Varios sitios comparten IP y puerto; Apache compara `Host` con los `ServerName` y `ServerAlias`."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-servidores-web/ud01-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

@@ -113,6 +113,9 @@ echo count($categories);                                 // 3
 > [!WARNING]
 > Usa `===` y `!==`. Con `==` PHP convierte tipos y a veces da resultados sorprendentes (`'1e3' == '1000'` es `true`). En comprobaciones de seguridad, una comparación laxa puede ser un agujero.
 
+> [!WARNING]
+> **Error típico:** olvidar el punto y coma. PHP avisa en la línea **siguiente**, así que si la línea que señala parece correcta, mira la anterior.
+
 ---
 
 ## 4. Estructuras de control (CE RA5.d)
@@ -300,6 +303,9 @@ if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
 
 Un formulario con `enctype="multipart/form-data"` y `<input type="file">` deja el fichero en `$_FILES`. Para aceptarlo con seguridad: comprueba el error y el tamaño, averigua el tipo **real** con `finfo` (no te fíes de la extensión), genera tú el nombre y guárdalo **fuera** de cualquier carpeta donde se ejecute PHP.
 
+> [!TIP]
+> **Mira lo que llega antes de programar.** Escribe `var_dump($_POST);` al principio del script mientras aprendes. Verás si el campo se llama como crees. Quítalo al terminar.
+
 ---
 
 ## 8. Persistencia entre documentos: cookies y sesiones (CE RA5.g)
@@ -483,6 +489,9 @@ Con PHP-FPM es mejor fijar estos valores **en el pool** con `php_admin_value` (n
   answer: 1
   explain: "Las cabeceras (y la cookie de sesión es una) se envían antes que el cuerpo. Cualquier salida previa, aunque sea un espacio, lo impide."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-php/ud02-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

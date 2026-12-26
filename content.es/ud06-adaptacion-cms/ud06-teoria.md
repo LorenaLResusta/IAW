@@ -135,6 +135,9 @@ add_filter( 'the_title', function ( $titol, $id ) {
 }, 10, 2 );
 ```
 
+> [!WARNING]
+> **Error típico:** olvidar el `return` en un filtro. El contenido desaparece sin ningún error. Si algo se queda en blanco tras añadir un filtro, empieza por ahí.
+
 ---
 
 ## 6. Tema hijo (CE RA7.e)
@@ -282,6 +285,9 @@ Antes de modificar, se hace inventario de **todo lo que toca** el cambio, porque
   answer: 1
   explain: "Es el token anti-CSRF de WordPress, el equivalente al que programaste a mano en la UD02."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-adaptacion-cms/ud06-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

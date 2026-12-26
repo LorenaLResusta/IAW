@@ -1,0 +1,47 @@
+quiz:
+- q: "Un colaborador escribe borradores, pero no puede publicarlos. ¿Qué rol tiene?"
+  o: ["Colaborador", "Autor", "Editor", "Suscriptor"]
+  e: "Un autor publica lo suyo y un editor gestiona lo de todos."
+  ref: "1-usuarios-roles-y-capacidades-ce-ra3b"
+- q: "Antes de instalar un plugin, ¿qué miras?"
+  o: ["Última actualización, instalaciones activas y compatibilidad", "Que tenga un logotipo bonito", "Que sea el más nuevo", "Que ocupe mucho"]
+  e: "Un plugin abandonado es una puerta que nadie va a cerrar."
+  ref: "2-módulos-y-plugins-ce-ra3a-ra3c"
+- q: "Tras activar un plugin la web queda en blanco y no puedes entrar al panel. ¿Qué haces?"
+  o: ["Desactivarlo con `wp plugin deactivate` o renombrar su carpeta", "Reinstalar el servidor", "Borrar la base de datos", "Esperar a la próxima actualización"]
+  e: "Si la carpeta no está, WordPress lo desactiva y el panel vuelve."
+  ref: "9-problemas-habituales"
+- q: "¿En qué orden actualizas un sitio importante?"
+  o: ["Copia, prueba en otra instancia y después producción", "Producción y, si falla, copia", "Prueba, producción y copia", "Da igual el orden"]
+  e: "Con la copia hecha antes, siempre puedes volver atrás."
+  ref: "7-actualizaciones-ce-ra3h"
+- q: "¿Para qué sirve un canal RSS?"
+  o: ["Para que otros programas reciban las novedades sin visitar la web", "Para hacer copias de seguridad", "Para enviar contraseñas", "Para traducir la web"]
+  e: "Es un fichero XML que se actualiza con cada entrada."
+  ref: "6-sindicación-de-contenidos-ce-ra3g"
+- q: "Una copia automática se guarda en la misma carpeta de la web. ¿Qué problema tiene?"
+  o: ["Si se pierde o atacan el servidor, se pierde también la copia", "Ninguno", "Tarda más en restaurarse", "No incluye las imágenes"]
+  e: "Además, si la carpeta es pública, cualquiera podría descargarla."
+  ref: "4-copias-de-seguridad-ce-ra3d"
+- q: "En el registro de acceso hay miles de peticiones a `wp-login.php` desde una IP. ¿Qué es?"
+  o: ["Un ataque de fuerza bruta", "Un buscador indexando", "Una copia de seguridad", "Una actualización"]
+  e: "Se frena con límite de intentos, segundo factor y bloqueo de la IP."
+  ref: "8-informes-de-acceso-ce-ra3i"
+parejas:
+- ["Suscriptor", "Solo gestiona su perfil"]
+- ["Autor", "Publica sus propias entradas"]
+- ["Editor", "Gestiona las entradas de todos"]
+- ["WXR", "Formato de exportación de WordPress"]
+- ["WP-CLI", "Administrar WordPress desde la terminal"]
+- ["Rotación", "Borrar las copias más antiguas"]
+caza:
+  titulo: "Este guion de copia de seguridad tiene tres errores"
+  lineas:
+  - ["#!/bin/bash"]
+  - ["set -euo pipefail"]
+  - ["FECHA=$(date +%F)"]
+  - ["DEST=/var/www/foguera/public/copies", "Una carpeta pública: cualquiera podría descargar la copia. Guárdala fuera de la web y en otro equipo."]
+  - ["mysqldump -u root -pfoguera foguera > \"$DEST/bd.sql\"", "La contraseña queda a la vista en los procesos y en el guion. Va en un fichero de opciones protegido."]
+  - ["tar czf \"$DEST/fitxers-$FECHA.tar.gz\" -C /var/www/foguera wp-content"]
+  - ["find \"$DEST\" -name '*.tar.gz' -mtime -30 -delete", "Con -30 borra las copias recientes. Las de más de 30 días son +30."]
+  - ["echo \"Copia $FECHA acabada\""]

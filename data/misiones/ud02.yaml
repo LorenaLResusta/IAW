@@ -1,0 +1,52 @@
+quiz:
+- q: "¿Qué imprime `echo '$nom';` si `$nom` vale Ana?"
+  o: ["`$nom`, tal cual", "Ana", "Nada", "Un error"]
+  e: "Las comillas simples no sustituyen variables. Las dobles sí."
+  ref: "3-sintaxis-básica-ce-ra5c"
+- q: "¿Qué diferencia hay entre `require` e `include` si el fichero no existe?"
+  o: ["`require` detiene el programa e `include` solo avisa", "Ninguna", "`include` detiene el programa y `require` solo avisa", "`require` crea el fichero"]
+  e: "Usa `require` para lo imprescindible, como la configuración."
+  ref: "5-funciones-ce-ra5e"
+- q: "Un formulario tiene `method=\"post\"` y un campo `name=\"email\"`. ¿Dónde está el dato?"
+  o: ["En `$_POST['email']`", "En `$_GET['email']`", "En `$_SESSION['email']`", "En `$email`"]
+  e: "El nombre de la clave es el atributo `name`, no el `id`."
+  ref: "7-formularios-ce-ra5f"
+- q: "Tras guardar un formulario, la gente recarga y se duplica el alta. ¿Qué patrón lo evita?"
+  o: ["Redirigir después del POST (PRG)", "Guardar dos veces y borrar una", "Desactivar la tecla F5", "Enviar los datos por GET"]
+  e: "Tras guardar se responde con una redirección, y recargar solo repite la consulta."
+  ref: "7-formularios-ce-ra5f"
+- q: "¿Qué diferencia hay entre una cookie y una sesión?"
+  o: ["La cookie se guarda en el navegador y los datos de la sesión, en el servidor", "La sesión se guarda en el navegador", "Las cookies solo duran una hora", "Son lo mismo"]
+  e: "La sesión usa una cookie, pero solo para guardar un identificador."
+  ref: "8-persistencia-entre-documentos-cookies-y-sesiones-ce-ra5g"
+- q: "Alguien consigue que un administrador, con la sesión abierta, envíe un formulario sin saberlo. ¿Qué lo evita?"
+  o: ["Un token CSRF en el formulario", "Una contraseña más larga", "`htmlspecialchars`", "Un campo oculto con su nombre"]
+  e: "El token es secreto y distinto en cada sesión: la web atacante no lo conoce."
+  ref: "7-formularios-ce-ra5f"
+- q: "¿Por qué se llama a `session_regenerate_id(true)` al iniciar sesión?"
+  o: ["Para que un identificador conocido de antes deje de servir", "Para que la sesión dure más", "Para borrar las cookies del navegador", "Para cifrar la contraseña"]
+  e: "Evita el ataque de fijación de sesión."
+  ref: "9-autenticación-y-control-de-acceso-ce-ra5h"
+parejas:
+- ["`$_GET`", "Datos que van en la dirección"]
+- ["`$_FILES`", "Ficheros subidos"]
+- ["`===`", "Compara valor y tipo"]
+- ["`??`", "Valor alternativo si no existe"]
+- ["`password_verify`", "Comprueba una contraseña con su hash"]
+- ["`foreach`", "Recorre un array"]
+caza:
+  titulo: "Este inicio de sesión tiene tres fallos"
+  lineas:
+  - ["<?php"]
+  - ["session_start();"]
+  - ["$email = $_POST['email'] ?? '';"]
+  - ["$clave = $_POST['clave'] ?? '';"]
+  - ["$usuario = busca_usuario($email);"]
+  - ["if ($usuario && $usuario['hash'] == md5($clave)) {", "md5 no sirve para contraseñas: se usa password_verify($clave, $usuario['hash'])."]
+  - ["    session_regenerate_id(true);"]
+  - ["    $_SESSION['id'] = $usuario['id'];"]
+  - ["    setcookie('rol', $usuario['rol']);", "Cualquiera puede cambiar una cookie. El rol se guarda en la sesión."]
+  - ["    header('Location: panel.php');"]
+  - ["    exit;"]
+  - ["}"]
+  - ["echo \"No existe el usuario $email\";", "Imprime lo que escribió el usuario sin escapar (XSS) y revela qué correos existen."]

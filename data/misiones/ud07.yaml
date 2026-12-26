@@ -1,0 +1,47 @@
+quiz:
+- q: "Un equipo edita un presupuesto por correo y hay cuatro versiones distintas. ¿Qué aporta la ofimática web?"
+  o: ["Un único documento que se edita a la vez", "Más espacio en el disco local", "Documentos sin permisos", "Que no haga falta conexión"]
+  e: "Se comparte un enlace, no una copia."
+  ref: "1-utilidad-de-la-ofimática-web-ce-ra4a"
+- q: "¿Qué papel tiene Collabora junto a Nextcloud?"
+  o: ["Abre y edita los documentos en el navegador", "Guarda los ficheros", "Gestiona las contraseñas", "Hace las copias"]
+  e: "Nextcloud guarda y comparte. Collabora pone el editor."
+  ref: "3-arquitectura-de-nextcloud-con-collabora"
+- q: "Al abrir un documento sale un error y el resto de Nextcloud funciona. ¿Qué revisas?"
+  o: ["Que Nextcloud y Collabora se vean entre sí y confíen en sus dominios", "El tamaño de la pantalla", "La cuota del usuario", "El idioma del documento"]
+  e: "La comunicación va en los dos sentidos, y también cuenta el certificado."
+  ref: "10-problemas-habituales"
+- q: "Quieres dar acceso de solo lectura a toda la comisión de fiestas. ¿Cómo lo haces?"
+  o: ["Compartiendo con el grupo", "Compartiendo con cada persona", "Dándoles la contraseña de administración", "Con un enlace público en la web"]
+  e: "Si entra o sale alguien, solo cambias el grupo."
+  ref: "6-gestión-de-cuentas-ce-ra4e"
+- q: "¿Qué evita que una cuenta llene todo el disco?"
+  o: ["Una cuota", "Un segundo factor", "Un certificado", "Un alias"]
+  e: "Se fija por usuario o como valor por defecto."
+  ref: "6-gestión-de-cuentas-ce-ra4e"
+- q: "Alguien borra un documento importante por error. ¿Dónde lo buscas primero?"
+  o: ["En la papelera y en las versiones", "En el registro de Apache", "En la copia del mes pasado", "En el correo"]
+  e: "La copia de seguridad es el último recurso, no el primero."
+  ref: "8-trabajo-cooperativo-ce-ra4g"
+- q: "¿Qué comando administra Nextcloud desde la terminal?"
+  o: ["`occ`", "`wp`", "`a2ensite`", "`mysqladmin`"]
+  e: "Sirve, por ejemplo, para crear usuarios o activar el modo de mantenimiento."
+  ref: "4-instalación-ce-ra4c"
+parejas:
+- ["SaaS", "El proveedor lo instala y lo mantiene"]
+- ["Autoalojado", "Lo instalas en tu servidor"]
+- ["WebDAV", "Acceso a los ficheros"]
+- ["CalDAV", "Sincroniza calendarios"]
+- ["CardDAV", "Sincroniza contactos"]
+- ["TOTP", "Código temporal del segundo factor"]
+caza:
+  titulo: "Normas de uso de una nube compartida, con tres errores"
+  lineas:
+  - ["1. Cada persona entra con su propia cuenta."]
+  - ["2. La cuenta de administración se usa también para el trabajo diario.", "Se usa solo para administrar. Para lo demás, una cuenta normal."]
+  - ["3. Los documentos de la junta están en una carpeta de grupo."]
+  - ["4. Los enlaces públicos llevan contraseña y caducidad."]
+  - ["5. Cuando alguien deja la junta, su cuenta se deja activa por si vuelve.", "Se transfieren sus documentos y se desactiva la cuenta ese mismo día."]
+  - ["6. El listado de socios se comparte con un enlace abierto para ir más rápido.", "Son datos personales: se comparten solo con las cuentas que los necesitan."]
+  - ["7. El segundo factor es obligatorio para quien administra."]
+  - ["8. Se prueba a restaurar una copia dos veces al año."]

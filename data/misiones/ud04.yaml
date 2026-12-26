@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué separa un CMS que en una web hecha a mano va mezclado?"
+  o: ["El contenido y el diseño", "El HTML y el navegador", "El dominio y la IP", "El servidor y el router"]
+  e: "Por eso puedes cambiar de tema sin tocar los textos."
+  ref: "1-para-qué-sirve-un-gestor-de-contenidos-ce-ra2a"
+- q: "Un aula virtual con cursos, entregas y notas. ¿Qué gestor eliges?"
+  o: ["Moodle", "PrestaShop", "phpBB", "Un blog"]
+  e: "Es un LMS, un gestor de aprendizaje."
+  ref: "2-tipos-de-gestores-según-el-sitio-ce-ra2b"
+- q: "El instalador de WordPress dice que no puede conectar con la base de datos. ¿Qué revisas?"
+  o: ["Nombre, usuario, contraseña y servidor en `wp-config.php`", "El tema activo", "El idioma", "La memoria del navegador"]
+  e: "Comprueba también que MariaDB está arrancado y que el usuario tiene permisos."
+  ref: "10-problemas-habituales"
+- q: "Cambias los enlaces permanentes y todas las páginas menos la portada dan 404. ¿Qué falta?"
+  o: ["La reescritura de direcciones: `mod_rewrite` y `AllowOverride`", "Crear las páginas otra vez", "Un certificado", "Más memoria para PHP"]
+  e: "WordPress necesita que Apache le pase las direcciones que no son ficheros."
+  ref: "10-problemas-habituales"
+- q: "Vas a publicar y la web de pruebas estaba oculta a los buscadores. ¿Qué no se puede olvidar?"
+  o: ["Desmarcar la opción que pide a los buscadores que no la indexen", "Borrar la base de datos", "Cambiar el nombre de las tablas", "Quitar HTTPS"]
+  e: "Es un olvido muy frecuente: la web funciona, pero nadie la encuentra."
+  ref: "9-publicación-ce-ra2h"
+- q: "Pasas de `http://proves.test` al dominio definitivo. ¿Cómo cambias las direcciones guardadas en la base de datos?"
+  o: ["Con `wp search-replace`", "Con un `UPDATE` de reemplazo en todas las tablas", "A mano, entrada por entrada", "No hace falta cambiarlas"]
+  e: "Hay datos serializados que guardan la longitud del texto. Un reemplazo simple los rompe."
+  ref: "9-publicación-ce-ra2h"
+- q: "¿Para qué se mide el tiempo de respuesta antes de publicar?"
+  o: ["Para tener una referencia y saber si un cambio mejora o empeora", "Para que salga antes en los buscadores", "Porque lo exige la licencia", "Para elegir el dominio"]
+  e: "Sin una medida anterior no puedes saber si has mejorado."
+  ref: "8-pruebas-de-funcionamiento-y-rendimiento-ce-ra2g"
+parejas:
+- ["WordPress", "Webs y blogs"]
+- ["Moodle", "Aulas virtuales"]
+- ["PrestaShop", "Tiendas"]
+- ["MediaWiki", "Enciclopedias colaborativas"]
+- ["GPL", "Quien distribuye cambios comparte el código"]
+- ["`wp-config.php`", "Conexión con la base de datos"]
+caza:
+  titulo: "Lista de publicación de una web con tres errores"
+  lineas:
+  - ["1. Probar la web en un dominio de pruebas."]
+  - ["2. Dejar el usuario administrador con nombre «admin» y clave «foguera».", "Es lo primero que prueban los robots. Usuario propio, clave larga y segundo factor."]
+  - ["3. Borrar los plugins y temas que no se usan."]
+  - ["4. Dejar WP_DEBUG activado para que las visitas vean los errores.", "En producción va desactivado: muestra rutas y datos internos."]
+  - ["5. Activar HTTPS y redirigir desde HTTP."]
+  - ["6. Hacer una copia de los ficheros. La base de datos no hace falta.", "Las entradas, páginas y usuarios están en la base de datos."]
+  - ["7. Probar el formulario de contacto desde un móvil."]
+  - ["8. Anotar versiones, cuentas y cambios."]
