@@ -389,6 +389,8 @@ Un área privada con inicio de sesión, contraseñas con `password_hash`, roles 
 
 #### Desarrollo
 
+{{< ilustra id="ud02-p-login" alt="Dos preguntas distintas. Autenticación: quién eres, se comprueba con usuario y contraseña. Autorización: qué puedes hacer, se comprueba con el rol en cada página." pie="Son dos comprobaciones: la primera se hace una vez y la segunda en cada página." >}}
+
 {{% steps %}}
 
 1. **Genera los hashes** desde la terminal (así la contraseña no queda en ningún fichero):

@@ -27,6 +27,8 @@ Instalar un CMS lleva una tarde; administrarlo dura años. La administración co
 
 WordPress asigna a cada usuario un **rol**, y cada rol es un conjunto de **capacidades** (*capabilities*): `edit_posts`, `publish_posts`, `manage_options`, `install_plugins`…
 
+{{< ilustra id="ud05-roles" alt="Escalera de roles de WordPress. El suscriptor gestiona su perfil, el colaborador escribe sin publicar, el autor publica lo suyo, el editor publica y corrige lo de todos y el administrador, además, gestiona plugins, temas y usuarios." pie="Cada peldaño puede hacer lo suyo y lo de los peldaños de abajo." >}}
+
 | Rol | Qué puede hacer | En la foguera |
 |---|---|---|
 | **Administrador** | Todo: ajustes, plugins, temas, usuarios | Tú y, como mucho, una persona de la junta |
@@ -160,6 +162,8 @@ Casos típicos: migrar de otro CMS (Joomla, Blogger) a WordPress, cargar de golp
 | `/category/noticies/feed/` | Entradas de una categoría |
 | `/comments/feed/` | Últimos comentarios |
 | `/wp-json/wp/v2/posts` | Las entradas en JSON (API REST) |
+
+{{< ilustra id="ud05-rss" alt="La web publica una noticia nueva en su fuente RSS. Un lector de noticias, otra web y una aplicación la recogen solos, sin que nadie la copie." pie="Se publica una vez y aparece en todos los sitios suscritos." >}}
 
 Y en el otro sentido, puede **mostrar fuentes ajenas** con el bloque *RSS*: por ejemplo, las noticias de la Federació de Fogueres o del Ayuntamiento en una columna lateral.
 

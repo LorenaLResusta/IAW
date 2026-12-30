@@ -53,6 +53,8 @@ El **software necesario** para una aplicación concreta lo indica su documentaci
 
 HTTP es un protocolo de **petición y respuesta** sin estado: cada petición es independiente y el servidor no recuerda la anterior (por eso harán falta las cookies y las sesiones de la UD02).
 
+{{< ilustra id="ud01-http" alt="Una petición y su respuesta. La petición lleva el método y la ruta, GET /index.php, y la cabecera Host. La respuesta lleva el código 200 OK, la cabecera Content-Type y el cuerpo con el HTML." pie="La petición dice qué se quiere y a quién; la respuesta dice cómo ha ido y trae el contenido." >}}
+
 ```bash
 curl -v http://foguera.test/
 ```
@@ -100,6 +102,8 @@ Los códigos que más verás como administrador:
 | Acceso a datos | Solo a lo que el servidor le envíe | A la base de datos, ficheros, otros servicios |
 | Uso típico | Interactividad, validación rápida, interfaces dinámicas | Lógica de negocio, seguridad, persistencia |
 | Fiabilidad | **No es de fiar**: se puede saltar | Es donde se toman las decisiones |
+
+{{< ilustra id="ud01-cliente-servidor" alt="JavaScript se ejecuta en el navegador: valida mientras se escribe y anima la página. PHP se ejecuta en el servidor: consulta la base de datos y comprueba permisos. El usuario puede ver y cambiar el código del navegador, pero no el del servidor." pie="El usuario puede ver y cambiar lo que hay a la izquierda. Lo importante se comprueba a la derecha." >}}
 
 > [!CAUTION]
 > Una validación hecha solo con JavaScript **no protege nada**: cualquiera puede enviar la petición con `curl` sin pasar por el formulario. Toda comprobación de seguridad (permisos, datos válidos, precios) se repite en el servidor.
@@ -152,6 +156,8 @@ Este módulo usa **LAMP con PHP-FPM**, porque es la base de los gestores de cont
 ### 5.2 Hosts virtuales
 
 Un **host virtual** permite servir varios sitios en la misma IP y puerto: Apache elige cuál según la cabecera `Host`.
+
+{{< ilustra id="ud01-hosts-virtuales" alt="Dos nombres, foguera.test y tienda.test, llegan a la misma IP y al mismo puerto. Apache mira la cabecera Host y sirve la carpeta de cada uno." pie="Una sola máquina y una sola IP: el nombre decide la carpeta." >}}
 
 ```apache
 # /etc/apache2/sites-available/foguera.conf
@@ -261,12 +267,16 @@ sudo find /var/www/foguera -type f -exec chmod 640 {} \;
 sudo chmod -R g+w /var/www/foguera/public/uploads    # solo lo que tiene que escribir
 ```
 
+{{< ilustra id="ud01-permisos" alt="El permiso 640 cifra a cifra. 6 es lectura y escritura para el propietario, 4 es solo lectura para el grupo www-data y 0 es nada para el resto." pie="Cada cifra es una suma: leer 4, escribir 2, ejecutar 1." >}}
+
 > [!CAUTION]
 > `chmod -R 777` «para que funcione» es la peor solución posible: cualquier proceso de la máquina puede modificar la aplicación. Si algo no tiene permisos, averigua **qué usuario** necesita **qué permiso** sobre **qué carpeta**.
 
 ### 8.2 HTTPS
 
 TLS cifra la comunicación y demuestra que el servidor es quien dice ser. Para eso necesita un **certificado** firmado por una autoridad en la que confíe el navegador.
+
+{{< ilustra id="ud01-https" alt="Con HTTP, quien escucha la red lee usuario y clave. Con HTTPS, la misma información viaja cifrada y el que escucha solo ve datos sin sentido." pie="Quien escucha está en los dos casos; lo que cambia es lo que consigue leer." >}}
 
 | Entorno | Certificado |
 |---|---|

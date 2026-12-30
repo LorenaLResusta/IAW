@@ -281,10 +281,14 @@ if (!in_array($categoria, ['adult', 'infantil', 'jubilat'], true)) {
 }
 ```
 
+{{< ilustra id="ud02-entrada" alt="Un dato escrito por el usuario pasa por dos filtros. Al entrar se valida: tipo, longitud y formato. Al mostrarlo se escapa: el signo menor se convierte en &lt; y el navegador lo enseña como texto en lugar de ejecutarlo." pie="Dos controles distintos: validar al entrar y escapar al salir." >}}
+
 ### 7.2 Patrón PRG y protección CSRF
 
 - **Post/Redirect/Get**: después de procesar un `POST` correcto, redirige (`header('Location: gracies.php'); exit;`). Así, si el usuario recarga, no se envía el formulario dos veces.
 - **CSRF** (*cross-site request forgery*): otra web puede hacer que el navegador de un usuario con sesión iniciada envíe un formulario a tu aplicación. Se evita con un **token** aleatorio guardado en la sesión e incluido como campo oculto, que se comprueba al recibir el `POST`.
+
+{{< ilustra id="ud02-prg" alt="Sin redirección, recargar la página repite el POST y se guardan dos inscripciones. Con Post, Redirect, Get, tras guardar se redirige a otra página con GET y recargar solo vuelve a pedir esa página." pie="Tras la redirección, recargar solo repite el GET, que no guarda nada." >}}
 
 ```php
 <?php
@@ -318,6 +322,8 @@ HTTP no tiene memoria. Para que la segunda página sepa quién eres hay varios m
 | Campos ocultos | En el formulario | Formularios en varios pasos | El usuario puede cambiarlos |
 | **Cookies** | En el navegador | Preferencias (idioma, tema) | El usuario puede leerlas y cambiarlas |
 | **Sesiones** | En el **servidor**; el navegador solo guarda un identificador en una cookie | Usuario autenticado, carrito, mensajes | Robo del identificador (se protege con HTTPS y flags) |
+
+{{< ilustra id="ud06-cookies-sesiones" alt="Con cookies, el dato se guarda en el navegador y viaja en cada petición. Con sesiones, el dato se guarda en el servidor y el navegador solo tiene un identificador." pie="Fíjate en dónde está el dato: en el navegador o en el servidor." >}}
 
 ```php
 <?php
@@ -416,6 +422,8 @@ Que un usuario esté autenticado no significa que pueda ver **cualquier** dato. 
 | Datos de otro usuario en la sesión | Variables globales o cachés compartidas entre usuarios | Todo lo personal, en `$_SESSION` |
 | Sesiones compartidas entre aplicaciones | Dos aplicaciones en la misma máquina con la misma carpeta de sesiones | `session.save_path` propio en cada pool de PHP-FPM y `session.name` distinto |
 | Ficheros subidos accesibles por URL | `uploads/dni_maria.pdf` | Guardarlos fuera del `DocumentRoot` y servirlos con un script que compruebe permisos |
+
+{{< ilustra id="ud02-idor" alt="La socia 5 cambia en la barra de direcciones id=5 por id=7. Si el servidor no comprueba nada, ve la ficha de otra persona. Si comprueba que el registro es suyo, responde 403." pie="Tener la sesión iniciada no basta: hay que comprobar de quién es cada registro." >}}
 
 Para **verificarlo** se prueba con dos navegadores (o una ventana privada) y dos usuarios distintos: lo que ve uno no lo tiene que ver el otro, ni cambiando parámetros en la URL.
 

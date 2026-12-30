@@ -176,6 +176,8 @@ Los **espacios compartidos por equipos** se crean con la aplicación **Team fold
 | Deck | Tablero de tareas de la plantà |
 | Calendario compartido | Calendario de la junta, visible en los móviles |
 
+{{< ilustra id="ud07-cooperativo" alt="Por correo, cada persona modifica su copia y acaban tres versiones distintas. Con un documento compartido, todas escriben en el mismo y hay una sola versión." pie="Tres copias que hay que juntar a mano, o un solo documento." >}}
+
 > [!TIP]
 > **Haz la prueba con dos navegadores.** Abre el mismo documento con dos cuentas distintas y escribe en los dos. Entenderás la edición a la vez mejor que con cualquier explicación.
 
