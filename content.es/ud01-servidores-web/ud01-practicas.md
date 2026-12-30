@@ -31,6 +31,8 @@ Instalar Apache y servir dos sitios distintos en la misma IP: `foguera.test` y `
 
 #### Desarrollo
 
+{{< ilustra id="ud01-p-hosts" alt="Recorrido de una petición en la práctica: el fichero hosts traduce foguera.test a la IP de la máquina virtual, Apache recibe la petición y busca el sitio que tiene ese ServerName." pie="El recorrido que vas a montar, de izquierda a derecha." >}}
+
 {{% steps %}}
 
 1. **Instala Apache** y comprueba que responde:

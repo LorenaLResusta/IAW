@@ -138,11 +138,15 @@ add_filter( 'the_title', function ( $titol, $id ) {
 > [!WARNING]
 > **Error típico:** olvidar el `return` en un filtro. El contenido desaparece sin ningún error. Si algo se queda en blanco tras añadir un filtro, empieza por ahí.
 
+{{< ilustra id="ud06-hooks" alt="Una acción avisa de un momento y el plugin hace algo: al guardar una entrada, envía un correo. Un filtro entrega un valor y el plugin lo devuelve cambiado: el texto Leer más se convierte en Sigue leyendo." pie="La acción hace algo y no devuelve nada; el filtro recibe un valor y tiene que devolverlo." >}}
+
 ---
 
 ## 6. Tema hijo (CE RA7.e)
 
 Un **tema hijo** hereda todo del tema padre y solo contiene lo que cambia. Si un fichero existe en el hijo, se usa ese; si no, el del padre. Al actualizar el padre, el hijo no se toca.
+
+{{< ilustra id="ud06-tema-hijo" alt="WordPress busca cada plantilla primero en el tema hijo y, si no está, en el padre. header existe en el hijo y se usa esa. footer no está en el hijo y se usa la del padre." pie="Primero mira en el hijo; lo que falta lo pone el padre." >}}
 
 ```text
 wp-content/themes/foguera-child/

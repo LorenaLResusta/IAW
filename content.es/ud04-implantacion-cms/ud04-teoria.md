@@ -26,6 +26,8 @@ Un gestor de contenidos es una aplicación web ya hecha —normalmente en PHP co
 
 Un CMS (*content management system*) **separa el contenido de la presentación**: los textos e imágenes se guardan en la base de datos, y un **tema** decide cómo se muestran. Quien escribe usa un editor visual; quien administra, un panel.
 
+{{< ilustra id="ud04-cms" alt="Un gestor de contenidos guarda por separado los textos y fotos, en la base de datos, y el diseño, en el tema. Al pedir una página los junta. Cambiar el tema cambia el aspecto sin tocar los textos." pie="Contenido y diseño van por separado: se puede cambiar uno sin tocar el otro." >}}
+
 | Opción | Ventajas | Inconvenientes | Para FogueraAlacant |
 |---|---|---|---|
 | **HTML estático** a mano | Rápido, seguro, sin base de datos | Cada cambio requiere a alguien técnico | No: la junta quiere publicar sola |

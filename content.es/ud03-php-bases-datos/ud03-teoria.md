@@ -201,6 +201,8 @@ try {
 }
 ```
 
+{{< ilustra id="ud03-transaccion" alt="Se cobran tres plazos y falla el tercero. Sin transacción quedan dos cobrados y uno no. Con transacción, el ROLLBACK deshace los dos primeros y todo queda como al principio." pie="O los tres o ninguno: la transacción no deja cobros a medias." >}}
+
 > [!NOTE]
 > Las transacciones solo funcionan con motores transaccionales (**InnoDB**, el de serie en MariaDB). Las sentencias DDL provocan un `COMMIT` implícito: no se pueden deshacer.
 
@@ -276,6 +278,8 @@ $st->execute([$_POST['login']]);
 
 > [!CAUTION]
 > Los parámetros solo sustituyen **valores**, no nombres de tablas o columnas ni `ASC`/`DESC`. Si el usuario elige la columna de ordenación, compárala con una **lista blanca**: `$ordre = in_array($_GET['o'], ['nom', 'cognoms', 'alta'], true) ? $_GET['o'] : 'cognoms';`.
+
+{{< ilustra id="ud06-pdo" alt="Si el texto del usuario se pega dentro de la consulta, puede cambiarla y devolver todas las filas. Con una consulta preparada, el texto viaja aparte y se trata siempre como un dato." pie="Con prepare y execute, lo que escribe el usuario nunca se convierte en parte de la orden." >}}
 
 ### 9.2 Las demás capas
 
